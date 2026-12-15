@@ -1,6 +1,10 @@
 # foxtone 🦊
 
-**foXerw 系列 web 应用的设计令牌（Design Tokens）系统。**
+**从六种狐狸的毛色中取色的开源设计令牌系统。**
+
+[主题图鉴](https://foxerw.github.io/foxtone/) · [设计令牌](https://foxerw.github.io/foxtone/#tokens) · [组件示例](https://foxerw.github.io/foxtone/#preview) · [主题工坊](https://foxerw.github.io/foxtone/#lab) · [接入指南](https://foxerw.github.io/foxtone/#start)
+
+![赤狐主题插画](apps/playground/public/art/foxtone.webp)
 
 设计令牌是界面视觉决策的"单一事实来源"：颜色、间距、字号、圆角、阴影、动效……全部以结构化数据定义，再编译成 CSS 变量与 TypeScript 常量，让多个应用共享同一套视觉语言，改一处、处处生效。
 
@@ -11,7 +15,7 @@
 - 🏷️ **狐狸物种主题**：内置 `foxtone`（火狐）、`arctic`（北极狐）、`silver`（银狐）、`fennec`（耳廓狐）、`corsac`（沙狐）、`grayfox`（灰狐）六套品牌 × 亮暗，新增物种 = 新增一个语义 JSON
 - 🎛️ **用户自定义**：`applyOverrides` 运行时覆盖 + `paletteFromColor` 从单色派生整套色阶
 - ⚛️ **TypeScript 优先**：主题名、令牌名全部类型化，拼错即报错
-- 🖼️ **在线画廊**：[foxtone demo 站](https://foxerw.github.io/foxtone/)（令牌可视化 + 主题切换 + 自定义实验室）
+- 🖼️ **令牌查询**：用 Ctrl / ⌘ + K 搜索名称、中文分类或值。可复制 CSS 变量、变量名或实际值。
 - 🧩 **React 绑定**：[`foxtone-react`](packages/foxtone-react)（`<FoxThemeProvider>` + `useTheme`/`useTokens`/`useTokenValue`，含主题持久化）
 
 ## 内置主题
@@ -28,6 +32,10 @@
 | `grayfox` | 灰狐 | `#78716c` 灰棕 | `grayfox-light` / `grayfox-dark` |
 
 ## 安装
+
+纯 CSS 项目可以在接入指南直接下载单个主题的完整样式表，或在主题工坊自定义品牌色、校验交互状态后导出。独立 CSS 使用 `:root`，不需要额外设置主题属性。JSON 导出为扁平的已解析值，和包内的分层源文件结构不同。
+
+内置主题保留原始色值。部分品牌色搭配白字低于 4.5:1，正文和按钮用色请结合实际背景检查。主题工坊的“优化文字与交互色”会保留品牌底色，只调整导出中的文字和交互色。
 
 通过 GitHub Release 的 tarball 安装（当前未发布到 npm 官方）：
 
@@ -126,8 +134,15 @@ git tag v0.1.1 && git push origin v0.1.1
 ```
 packages/foxtone    核心包（tokens/ 令牌源 · build/ 构建脚本 · src/ 运行时 API）
 packages/foxtone-react  React 绑定包（Provider + hooks，peer 依赖 foxtone 与 react）
-apps/playground     demo 站（Vite + React，自身样式完全消费令牌）
+apps/playground     官网（Vite + React，含令牌参考、示例、工坊与文档）
 ```
+
+## 展示站维护
+
+- GitHub Pages 使用 `/foxtone/` 基路径，子页使用 URL 哈希，可直接分享令牌链接。
+- 新增主题时同步维护 `apps/playground/src/system.ts`、`main.tsx` 样式导入、启动时的主题列表和插画资源。
+- `system.ts` 的 `release` 对应已发布的两个 GitHub 安装包，确认附件可下载后再更新。
+- 字体、图标和插画由站点自身提供。构建结果中的 `licenses.txt` 收录第三方运行时与字体许可。组件示例使用原生 HTML 和 CSS，核心包不包含这些控件。
 
 ## 标准符合性
 

@@ -10,12 +10,18 @@ importers:
 
   apps/playground:
     dependencies:
+      '@fontsource-variable/manrope':
+        specifier: 5.3.2
+        version: 5.3.2
       foxtone:
         specifier: workspace:*
         version: link:../../packages/foxtone
       foxtone-react:
         specifier: workspace:*
         version: link:../../packages/foxtone-react
+      lucide-react:
+        specifier: 0.545.0
+        version: 0.545.0(react@19.2.8)
       react:
         specifier: ^19.1.0
         version: 19.2.8
@@ -38,6 +44,9 @@ importers:
       vite:
         specifier: ^6.3.0
         version: 6.4.3(@types/node@24.13.3)(yaml@2.9.0)
+      vitest:
+        specifier: 3.2.7
+        version: 3.2.7(@types/node@24.13.3)(jsdom@26.1.0)(yaml@2.9.0)
 
   packages/foxtone:
     dependencies:
@@ -384,6 +393,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/manrope@5.3.2':
+    resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
 
   '@isaacs/cliui@8.0.2':
     resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==}
@@ -1230,6 +1242,11 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
+  lucide-react@0.545.0:
+    resolution: {integrity: sha512-7r1/yUuflQDSt4f1bpn5ZAocyIxcTyVyBBChSVtBKn5M+392cPmI5YJMWOJKk/HUWGm5wg83chlAZtCcGbEZtw==}
+    peerDependencies:
+      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
     hasBin: true
@@ -1985,6 +2002,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.12':
     optional: true
+
+  '@fontsource-variable/manrope@5.3.2': {}
 
   '@isaacs/cliui@8.0.2':
     dependencies:
@@ -2808,6 +2827,10 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
+
+  lucide-react@0.545.0(react@19.2.8):
+    dependencies:
+      react: 19.2.8
 
   lz-string@1.5.0: {}
 

@@ -3,10 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>foxtone · 设计令牌画廊</title>
+    <meta
+      name="description"
+      content="Foxtone 开源设计令牌系统。探索六种狐狸主题、深浅模式和可复制的界面样式，直接导出 CSS 或 JSON，接入 TypeScript 和 React。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="Foxtone · 设计令牌系统" />
+    <meta
+      property="og:description"
+      content="从自然取色，为界面设计主题。六种狐狸主题、CSS 变量与 React 绑定。"
+    />
+    <meta property="og:image" content="https://foxerw.github.io/foxtone/art/foxtone.webp" />
+    <link rel="icon" href="/fox.svg" />
+    <title>Foxtone · 设计令牌系统</title>
+    <script>
+      try {
+        const { brand, mode, followSystem } = JSON.parse(
+          localStorage.getItem('foxtone-playground') || '{}',
+        );
+        const dark =
+          followSystem === true
+            ? matchMedia('(prefers-color-scheme:dark)').matches
+            : mode === 'dark';
+        if (['foxtone', 'arctic', 'silver', 'fennec', 'grayfox', 'corsac'].includes(brand)) {
+          document.documentElement.dataset.foxTheme = brand + (dark ? '-dark' : '-light');
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript
+      >请启用 JavaScript 体验 Foxtone，或<a href="https://github.com/foXerw/foxtone">阅读接入文档</a
+      >。</noscript
+    >
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

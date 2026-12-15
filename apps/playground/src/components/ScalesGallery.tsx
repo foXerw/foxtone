@@ -1,57 +1,61 @@
-import tokensJson from 'foxtone/tokens.json';
+import { useState } from 'react';
+import { Play } from 'lucide-react';
+import { useTheme } from 'foxtone-react';
+import { variable, foxes } from '../system';
+import { CopyButton } from './Shared';
 
-const SPACES = Object.entries(tokensJson.primitive.space).filter(([step]) => step !== '0');
-const RADII = Object.entries(tokensJson.primitive.radius).filter(([name]) => name !== 'none');
-const SHADOWS = Object.entries(tokensJson.primitive.shadow);
-const FONT_SIZES = Object.entries(tokensJson.primitive.font.size);
-const DURATIONS = Object.entries(tokensJson.primitive.motion.duration);
-
-export function ScalesGallery() {
+export function Scale({ name, value, copy }: { name: string; value: string; copy: string }) {
+  const [run, play] = useState(false);
+  const { brand } = useTheme();
+  const v = variable(name);
+  const [kind, sub] = name.split('-');
   return (
-    <section className="section">
-      <h2>刻度</h2>
-
-      <h3>间距</h3>
-      <div className="scale-list">
-        {SPACES.map(([step]) => (
-          <div className="scale-row" key={step}>
-            <code>space-{step}</code>
-            <div className="space-bar" style={{ width: `var(--fox-space-${step})` }} />
-          </div>
-        ))}
+    <div className="scale">
+      <div>
+        <code>{name}</code>
+        <small>{value}</small>
       </div>
-
-      <h3>字号</h3>
-      {FONT_SIZES.map(([step]) => (
-        <p key={step} style={{ fontSize: `var(--fox-font-size-${step})`, margin: 'var(--fox-space-1) 0' }}>
-          font-size-{step} · 设计令牌让界面保持一致
-        </p>
-      ))}
-
-      <h3>圆角与阴影</h3>
-      <div className="card-grid">
-        {RADII.map(([name]) => (
-          <div className="demo-card" key={name} style={{ borderRadius: `var(--fox-radius-${name})` }}>
-            radius-{name}
-          </div>
-        ))}
-        {SHADOWS.map(([name]) => (
-          <div className="demo-card" key={name} style={{ boxShadow: `var(--fox-shadow-${name})` }}>
-            shadow-{name}
-          </div>
-        ))}
-      </div>
-
-      <h3>动效</h3>
-      <div className="motion-row">
-        {DURATIONS.map(([name]) => (
-          <div className="motion-item" key={name}>
-            <div className="motion-dot" style={{ transitionDuration: `var(--fox-motion-duration-${name})` }} />
-            <code>{name}</code>
-          </div>
-        ))}
-      </div>
-      <p className="hint">鼠标悬停圆点，感受不同 duration 的过渡差异。</p>
-    </section>
+      {kind === 'space' && <div className="bar-sample" style={{ width: v }} />}
+      {kind === 'font' && (
+        <span
+          className="sample-text"
+          style={{
+            fontSize: sub === 'size' ? v : undefined,
+            fontFamily: sub === 'family' ? v : undefined,
+            fontWeight: sub === 'weight' ? v : undefined,
+            lineHeight: sub === 'line' ? v : undefined,
+          }}
+        >
+          Aa {foxes[brand].name}
+          {sub === 'line' && (
+            <>
+              <br />
+              Foxtone
+            </>
+          )}
+        </span>
+      )}
+      {(kind === 'radius' || kind === 'shadow') && (
+        <span
+          className={'sample ' + kind}
+          style={kind === 'radius' ? { borderRadius: v } : { boxShadow: v }}
+        />
+      )}
+      {kind === 'motion' && (
+        <button className="play" onClick={() => play(!run)} aria-label={'播放 ' + name}>
+          <Play size={15} />
+          <span>
+            <i
+              style={{
+                left: run ? 'calc(100% - 16px)' : 0,
+                transitionTimingFunction: sub === 'easing' ? v : undefined,
+                transitionDuration: sub === 'duration' ? v : '600ms',
+              }}
+            />
+          </span>
+        </button>
+      )}
+      <CopyButton value={copy} title={'复制 ' + name + ' · ' + copy} />
+    </div>
   );
 }

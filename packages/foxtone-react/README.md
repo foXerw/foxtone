@@ -5,23 +5,24 @@
 ## 安装
 
 ```bash
-npm install foxtone foxtone-react
+npm install https://github.com/foXerw/foxtone/releases/download/v0.1.0/foxtone-0.1.0.tgz https://github.com/foXerw/foxtone/releases/download/v0.1.0/foxtone-react-0.1.0.tgz
 ```
 
 ## 快速上手
 
 ```tsx
-import { FoxThemeProvider, useTheme } from 'foxtone-react';
+import { createRoot } from 'react-dom/client';
+import { FoxThemeProvider, useTheme, type BrandName } from 'foxtone-react';
 import 'foxtone/css/core.css';
 import 'foxtone/css/themes/foxtone-light.css';
-import 'foxtone/css/themes/foxtone-dark.css';
+import 'foxtone/css/themes/arctic-light.css';
 
 function App() {
-  const { themeName, brand, setBrand, mode, setMode } = useTheme();
+  const { themeName, brand, setBrand } = useTheme();
   return (
     <div style={{ background: 'var(--fox-color-bg-canvas)' }}>
       当前主题：{themeName}
-      <select value={brand} onChange={(e) => setBrand(e.target.value as any)}>
+      <select value={brand} onChange={(e) => setBrand(e.target.value as BrandName)}>
         <option>foxtone</option>
         <option>arctic</option>
       </select>
