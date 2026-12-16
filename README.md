@@ -15,7 +15,7 @@
 - 🏷️ **狐狸物种主题**：内置 `foxtone`（火狐）、`arctic`（北极狐）、`silver`（银狐）、`fennec`（耳廓狐）、`corsac`（沙狐）、`grayfox`（灰狐）六套品牌 × 亮暗，新增物种 = 新增一个语义 JSON
 - 🎛️ **用户自定义**：`applyOverrides` 运行时覆盖 + `paletteFromColor` 从单色派生整套色阶
 - ⚛️ **TypeScript 优先**：主题名、令牌名全部类型化，拼错即报错
-- 🖼️ **令牌查询**：用 Ctrl / ⌘ + K 搜索名称、中文分类或值。可复制 CSS 变量、变量名或实际值。
+- 🖼️ **令牌查询**：按 `Ctrl + K`（macOS 用 `⌘ + K`）搜索名称、中文分类或值，用方向键选择结果，按 `Enter` 定位令牌。可复制 CSS 变量、变量名或实际值。
 - 🧩 **React 绑定**：[`foxtone-react`](packages/foxtone-react)（`<FoxThemeProvider>` + `useTheme`/`useTokens`/`useTokenValue`，含主题持久化）
 
 ## 内置主题
